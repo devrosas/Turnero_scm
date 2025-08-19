@@ -2,6 +2,7 @@
 import os
 import pygame
 import logging
+import eel  # 🔥 IMPORTAR EEL 🔥
 from ConfigManager import ConfigManager
 from ServidorTCP import TCPManager
 
@@ -61,12 +62,22 @@ class TurnoManager:
 
     def mostrar_turno(self, bascula_id):
         """
-        Devuelve el ID de la báscula y el número de turno actual.
+        Muestra el turno en la interfaz web mediante Eel.
 
         :param bascula_id: Identificador de la báscula.
-        :return: Diccionario con el número de turno y el ID de la báscula.
         """
-        return {"turno": self.turno_actual, "bascula_id": bascula_id}
+        try:
+            print(f"🎯 Mostrando turno: {self.turno_actual}, Báscula: {bascula_id}")
+            
+            # 🔥 LLAMAR A JAVASCRIPT A TRAVÉS DE EEL 🔥
+            eel.actualizarTurnoDesdePython(self.turno_actual, bascula_id)
+            print("✅ Llamada a JavaScript exitosa")
+            
+            return {"turno": self.turno_actual, "bascula_id": bascula_id}
+        except Exception as e:
+            print(f"❌ Error al llamar a JavaScript: {e}")
+            self.logger.error(f"Error al mostrar el turno: {e}")
+            return {"turno": self.turno_actual, "bascula_id": bascula_id}
 
     def obtener_turno_actual(self):
         """

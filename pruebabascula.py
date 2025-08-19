@@ -10,7 +10,7 @@ def enviar_datos(host, puerto, datos):
         print(f"Error al enviar datos: {e}")
 
 if __name__ == "__main__":
-    servidor_host = "192.168.0.127"  # IP fija del servidor
+    servidor_host = "192.168.0.72"  # IP fija del servidor
     servidor_puerto = 9101  # Puerto fijo del servidor
     
     while True:
